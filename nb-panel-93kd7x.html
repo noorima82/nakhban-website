@@ -136,6 +136,48 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .empty{grid-column:1/-1;text-align:center;color:#AEB8CC;font-size:13px;background:rgba(255,255,255,.06);
   border:1px dashed rgba(255,255,255,.18);border-radius:20px;padding:40px}
 .hint{font-size:11px;color:#8B95AB;text-align:center;margin-top:16px}
+/* ---------- field filter chips ---------- */
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.fchip{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#DCE4F2;border-radius:999px;
+  padding:7px 16px;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.fchip b{color:var(--gold);font-size:12px}
+.fchip:hover{border-color:rgba(245,184,65,.45)}
+.fchip.on{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#3D2400;box-shadow:0 5px 14px rgba(200,120,0,.32)}
+.fchip.on b{color:#3D2400}
+/* ---------- prettier registrant cards ---------- */
+.reg .fava{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:17px;
+  color:#fff;flex:0 0 auto;border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 14px rgba(2,8,22,.35)}
+.reg.f-ریاضی{border-inline-start-color:#2E9BFF}.reg.f-تجربی{border-inline-start-color:#22B573}.reg.f-انسانی{border-inline-start-color:#8E5CF7}
+.ava-riazi{background:linear-gradient(135deg,#2E9BFF,#1657B8)}
+.ava-tajrobi{background:linear-gradient(135deg,#2ECC71,#17924E)}
+.ava-ensani{background:linear-gradient(135deg,#8E5CF7,#5F35B8)}
+.tag.f-ریاضی{background:rgba(46,155,255,.16);color:#BFDFFF}
+.tag.f-تجربی{background:rgba(34,181,115,.16);color:#BDF3D5}
+.tag.f-انسانی{background:rgba(142,92,247,.18);color:#DCCFFF}
+.reg .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.reg .meta .mi{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#8B95AB}
+.reg .meta .mi svg{width:12px;height:12px;opacity:.8}
+.reg .meta .chip{font-size:11px;font-weight:800;border-radius:999px;padding:3px 12px;display:inline-flex;align-items:center;gap:5px}
+.reg .meta .chip svg{width:12px;height:12px}
+/* ---------- settings ---------- */
+.setcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:20px;
+  padding:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:560px}
+.setcard h3{margin:0 0 6px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:9px}
+.setcard h3 .ic{width:38px;height:38px;border-radius:12px;background:rgba(245,184,65,.14);border:1px solid rgba(245,184,65,.22);
+  display:grid;place-items:center}
+.setcard h3 .ic svg{width:20px;height:20px;color:var(--gold)}
+.setcard p{margin:0 0 16px;font-size:12px;color:#AEB8CC;line-height:1.9}
+.setcard .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.setcard input[type=datetime-local]{border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:13px;padding:12px 14px;font-size:13.5px;outline:none;color-scheme:dark;flex:1 1 220px;font-weight:700}
+.setcard input[type=datetime-local]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,184,65,.15)}
+.setcard .cur{font-size:12px;color:#A9F5C8;font-weight:800;margin-top:14px}
+.setcard .warn{font-size:11px;color:#FFD98A;margin-top:10px;line-height:1.8}
+.setcard .okmsg{font-size:12px;color:#A9F5C8;font-weight:800;margin-top:12px;display:none}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.presets button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#DCE4F2;border-radius:999px;
+  padding:7px 14px;font-size:11.5px;font-weight:800;cursor:pointer;transition:all .2s}
+.presets button:hover{border-color:rgba(245,184,65,.5);color:#FFD98A}
 </style>
 </head>
 <body>
@@ -144,6 +186,10 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
   <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></symbol>
 </svg>
 
 <div id="login">
@@ -172,9 +218,11 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
     <div class="tabs">
       <button class="tab on" id="tabRegs">ثبت‌نام‌ها <span class="badge" id="bRegs" style="display:none">0</span></button>
       <button class="tab" id="tabChat">گفت‌وگوها <span class="badge" id="bChat" style="display:none">0</span></button>
+      <button class="tab" id="tabSet">تنظیمات جشنواره</button>
     </div>
 
     <section id="secRegs">
+      <div class="fchips" id="regChips"></div>
       <div class="bar">
         <span class="count" id="regCount"></span>
         <span class="sp"></span>
@@ -186,6 +234,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
     </section>
 
     <section id="secChat" style="display:none">
+      <div class="fchips" id="chatChips"></div>
       <div class="threads">
         <div class="tlist" id="tlist"></div>
         <div class="tchat" id="tchat" style="display:none">
@@ -199,6 +248,27 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
         <div class="empty" id="chatEmpty">یک گفت‌وگو را از فهرست انتخاب کن</div>
       </div>
     </section>
+
+    <section id="secSet" style="display:none">
+      <div class="setcard">
+        <h3><span class="ic"><svg><use href="#i-clock"/></svg></span>زمان پایان جشنواره (فلیپ‌کلاک صفحه اصلی)</h3>
+        <p>تاریخ و ساعت پایان تخفیف جشنواره را این‌جا ست کن؛ فلیپ‌کلاک صفحه اصلی همه‌ی کاربران بلافاصله تا همین لحظه شمارش می‌کند. ساعت به وقت تهران است (این‌جا تاریخ و ساعت را به وقت خودت وارد کن).</p>
+        <div class="row">
+          <input type="datetime-local" id="cdInput" step="60">
+          <button class="btn btn-gold" id="cdSave">ذخیره و اعمال</button>
+        </div>
+        <div class="presets">
+          <button type="button" data-preset="h6">۶ ساعت دیگر</button>
+          <button type="button" data-preset="d1">فردا همین ساعت</button>
+          <button type="button" data-preset="w1">هفته دیگر</button>
+          <button type="button" data-preset="n22">امشب ۲۲:۰۰</button>
+        </div>
+        <div class="cur" id="cdCur">در حال دریافت مقدار فعلی...</div>
+        <div class="okmsg" id="cdOk">✓ ذخیره شد و روی سایت اعمال گردید</div>
+        <div class="warn">نکته: تا وقتی هیچ زمانی ست نشده باشد، سایت به‌صورت پیش‌فرض تا «امشب ساعت ۲۲:۰۰» به وقت دستگاه کاربر شمارش می‌کند. اگر زمان را خالی بگذاری و ذخیره کنی، به همین حالت پیش‌فرض برمی‌گردد.</div>
+      </div>
+    </section>
+
     <p class="hint">این صفحه مخفی است؛ آدرس آن را فقط با اعضای پشتیبانی به اشتراک بگذار.</p>
   </main>
 </div>
@@ -233,14 +303,24 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   if(KEY){$('key').value=KEY;login()}
 
   function start(){
-    $('tabRegs').addEventListener('click',function(){$('tabRegs').classList.add('on');$('tabChat').classList.remove('on');
-      $('secRegs').style.display='block';$('secChat').style.display='none'});
-    $('tabChat').addEventListener('click',function(){$('tabChat').classList.add('on');$('tabRegs').classList.remove('on');
-      $('secChat').style.display='block';$('secRegs').style.display='none'});
+    function switchTab(id,sec){
+      ['tabRegs','tabChat','tabSet'].forEach(function(t){$(t).classList.toggle('on',t===id)});
+      $('secRegs').style.display=sec==='secRegs'?'block':'none';
+      $('secChat').style.display=sec==='secChat'?'block':'none';
+      $('secSet').style.display=sec==='secSet'?'block':'none';
+      if(sec==='secSet')loadSet();
+    }
+    $('tabRegs').addEventListener('click',function(){switchTab('tabRegs','secRegs')});
+    $('tabChat').addEventListener('click',function(){switchTab('tabChat','secChat')});
+    $('tabSet').addEventListener('click',function(){switchTab('tabSet','secSet')});
     $('refreshBtn').addEventListener('click',load);
     $('xlsxBtn').addEventListener('click',xlsx);
     $('regSearch').addEventListener('input',renderRegs);
     $('replyForm').addEventListener('submit',function(e){e.preventDefault();send()});
+    $('cdSave').addEventListener('click',saveSet);
+    document.querySelectorAll('.presets button').forEach(function(b){
+      b.addEventListener('click',function(){applyPreset(b.getAttribute('data-preset'))});
+    });
     load();timer=setInterval(load,4000);
   }
 
@@ -256,36 +336,84 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
     return t.filter(function(m){return m.from==='user'&&new Date(m.at).getTime()>seen}).length;
   }
 
+  /* ---- field filter (registrants + chats grouped by رشته) ---- */
+  var fieldFilter='';
+  var FIELDS=['ریاضی','تجربی','انسانی'];
+  function fieldOf(ph){
+    var r=data.registrants.find(function(r){return r.phone===ph});
+    return r?r.field:'';
+  }
+  function avaCls(f){return f==='ریاضی'?'ava-riazi':f==='تجربی'?'ava-tajrobi':f==='انسانی'?'ava-ensani':''}
+  function fieldChipHtml(f){
+    if(!f)return '';
+    return '<span class="chip tag f-'+esc(f)+'"><svg><use href="#i-book"/></svg>'+esc(f)+'</span>';
+  }
+  function renderChips(container,counts){
+    var el=$(container);
+    var html='<button class="fchip'+(fieldFilter===''?' on':'')+'" data-f="">همه <b>'+faNum(counts.all)+'</b></button>';
+    FIELDS.forEach(function(f){
+      if(!counts[f])return;
+      html+='<button class="fchip'+(fieldFilter===f?' on':'')+'" data-f="'+f+'">'+f+' <b>'+faNum(counts[f])+'</b></button>';
+    });
+    el.innerHTML=html;
+    el.querySelectorAll('.fchip').forEach(function(c){
+      c.addEventListener('click',function(){fieldFilter=c.getAttribute('data-f');
+        renderChips('regChips',regCounts());renderChips('chatChips',chatCounts());renderRegs();renderThreads()});
+    });
+  }
+  function regCounts(){
+    var c={all:data.registrants.length,'ریاضی':0,'تجربی':0,'انسانی':0};
+    data.registrants.forEach(function(r){if(c[r.field]!=null)c[r.field]++});
+    return c;
+  }
+  function chatCounts(){
+    var phs=Object.keys(data.threads).filter(function(p){return (data.threads[p]||[]).length});
+    var c={all:phs.length,'ریاضی':0,'تجربی':0,'انسانی':0};
+    phs.forEach(function(p){var f=fieldOf(p);if(c[f]!=null)c[f]++});
+    return c;
+  }
+
   function renderRegs(){
     var g=$('regGrid');var q=$('regSearch').value.trim();
-    var rs=data.registrants.filter(function(r){return !q||r.name.indexOf(q)>=0||r.phone.indexOf(q)>=0});
-    $('regCount').textContent='تعداد ثبت‌نام‌ها: '+faNum(data.registrants.length);
+    renderChips('regChips',regCounts());
+    var rs=data.registrants.filter(function(r){
+      if(fieldFilter&&r.field!==fieldFilter)return false;
+      return !q||r.name.indexOf(q)>=0||r.phone.indexOf(q)>=0;
+    });
+    $('regCount').textContent='تعداد ثبت‌نام‌ها: '+faNum(rs.length)+(fieldFilter?' از رشته‌ی '+fieldFilter:'')+' از '+faNum(data.registrants.length);
     $('stRegs').textContent=faNum(data.registrants.length);
     $('bRegs').style.display=data.registrants.length?'grid':'none';$('bRegs').textContent=faNum(data.registrants.length);
     g.innerHTML=rs.slice().reverse().map(function(r){
-      return '<div class="reg"><div class="row"><span class="ava">'+esc((r.name||'؟').trim()[0]||'؟')+'</span>'+
+      return '<div class="reg f-'+esc(r.field)+'"><div class="row"><span class="fava '+avaCls(r.field)+'">'+esc((r.name||'؟').trim()[0]||'؟')+'</span>'+
         '<span><span class="nm">'+esc(r.name)+'</span><span class="ph">'+esc(r.phone)+'</span></span></div>'+
-        '<div class="tags"><span class="tag f">'+esc(r.field)+'</span><span class="tag g">'+esc(r.grade)+'</span></div>'+
-        '<div class="dt">'+faDate(r.at)+'</div></div>'
-    }).join('')||'<div class="empty">'+(q?'چیزی پیدا نشد':'هنوز ثبت‌نامی ثبت نشده است')+'</div>';
+        '<div class="meta">'+fieldChipHtml(r.field)+
+        '<span class="chip tag g"><svg><use href="#i-grad"/></svg>'+esc(r.grade)+'</span>'+
+        '<span class="mi"><svg><use href="#i-cal"/></svg>'+faDate(r.at)+'</span></div></div>'
+    }).join('')||'<div class="empty">'+(q||fieldFilter?'چیزی پیدا نشد':'هنوز ثبت‌نامی ثبت نشده است')+'</div>';
   }
 
   function renderThreads(){
-    var phs=Object.keys(data.threads).filter(function(p){return (data.threads[p]||[]).length});
-    var total=phs.reduce(function(a,p){return a+unreadCount(p)},0);
-    $('stThreads').textContent=faNum(phs.length);
+    var phs=Object.keys(data.threads).filter(function(p){
+      if(!(data.threads[p]||[]).length)return false;
+      if(fieldFilter&&fieldOf(p)!==fieldFilter)return false;
+      return true;
+    });
+    var total=Object.keys(data.threads).reduce(function(a,p){return a+unreadCount(p)},0);
+    $('stThreads').textContent=faNum(chatCounts().all);
     $('stUnread').textContent=faNum(total);
     $('bChat').style.display=total?'grid':'none';$('bChat').textContent=faNum(total);
+    renderChips('chatChips',chatCounts());
     var list=$('tlist');
     list.innerHTML=phs.map(function(p){
       var t=data.threads[p]||[];var last=t[t.length-1]||{};
-      var name=(data.registrants.find(function(r){return r.phone===p})||{}).name||p;
+      var reg=data.registrants.find(function(r){return r.phone===p})||{};
+      var name=reg.name||p;
       var u=unreadCount(p);
       return '<div class="titem'+(p===openPhone?' on':'')+'" data-p="'+p+'">'+
         '<span class="tava">'+esc((name||'؟').trim()[0]||'؟')+'</span>'+
-        '<span class="twho"><b>'+esc(name)+'</b><small>'+esc((last.text||'').slice(0,38))+'</small></span>'+
+        '<span class="twho"><b>'+esc(name)+(reg.field?' <span class="chip tag f-'+esc(reg.field)+'" style="font-size:9px;padding:1px 8px">'+esc(reg.field)+'</span>':'')+'</b><small>'+esc((last.text||'').slice(0,38))+'</small></span>'+
         (u?'<span class="unread">'+u+'</span>':'')+'</div>'
-    }).join('')||'<div class="empty" style="grid-column:auto">هنوز پیامی نیست</div>';
+    }).join('')||'<div class="empty" style="grid-column:auto">'+(fieldFilter?'گفت‌وگویی از رشته‌ی '+fieldFilter+' نیست':'هنوز پیامی نیست')+'</div>';
     list.querySelectorAll('.titem').forEach(function(el){
       el.addEventListener('click',function(){openPhone=el.getAttribute('data-p');lastSeen[openPhone]=Date.now();
         localStorage.setItem('nb_seen',JSON.stringify(lastSeen));renderThreads();renderChat()})
@@ -296,8 +424,10 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   function renderChat(){
     if(!openPhone)return;
     var t=data.threads[openPhone]||[];
-    var name=(data.registrants.find(function(r){return r.phone===openPhone})||{}).name||openPhone;
-    $('thead').innerHTML=esc(name)+' <small dir="ltr">('+esc(openPhone)+')</small>';
+    var reg=data.registrants.find(function(r){return r.phone===openPhone})||{};
+    var name=reg.name||openPhone;
+    $('thead').innerHTML=esc(name)+' <small dir="ltr">('+esc(openPhone)+')</small> '+fieldChipHtml(reg.field)+
+      (reg.grade?' <span class="chip tag g" style="font-size:10px">'+esc(reg.grade)+'</span>':'');
     $('tmsgs').innerHTML=t.map(function(m){
       return '<div class="msg '+(m.from==='user'?'user':'admin')+'">'+esc(m.text)+
         '<time>'+new Date(m.at).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})+'</time></div>'
@@ -314,6 +444,44 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 
   function xlsx(){
     location.href='/api/export?key='+encodeURIComponent(KEY);
+  }
+
+  /* ---- countdown settings (festival flip-clock deadline) ---- */
+  function pad(n){return (n<10?'0':'')+n}
+  function toLocalInput(d){
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function loadSet(){
+    fetch('/api/settings').then(function(r){return r.json()}).then(function(j){
+      var cur=j&&j.countdownAt;
+      if(cur){
+        $('cdCur').textContent='⏱ زمان فعلی پایان جشنواره: '+faDate(cur+':00+03:30');
+        $('cdInput').value=cur;
+      }else{
+        $('cdCur').textContent='⏱ هنوز زمانی ست نشده — سایت به‌صورت پیش‌فرض تا «امشب ۲۲:۰۰» شمارش می‌کند';
+        $('cdInput').value='';
+      }
+    }).catch(function(){$('cdCur').textContent='دریافت مقدار فعلی ناموفق بود؛ دوباره تلاش کن'});
+  }
+  function saveSet(){
+    var v=($('cdInput').value||'').trim();
+    var b=$('cdSave');b.disabled=true;b.textContent='در حال ذخیره...';
+    fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({key:KEY,countdownAt:v})})
+    .then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+    .then(function(o){
+      b.disabled=false;b.textContent='ذخیره و اعمال';
+      if(o.s===200){$('cdOk').style.display='block';setTimeout(function(){$('cdOk').style.display='none'},2600);loadSet()}
+      else alert(o.j.error||'ذخیره انجام نشد');
+    }).catch(function(){b.disabled=false;b.textContent='ذخیره و اعمال';alert('ارتباط با سرور برقرار نشد')});
+  }
+  function applyPreset(p){
+    var d=new Date();
+    if(p==='h6')d=new Date(Date.now()+6*3600*1000);
+    else if(p==='d1')d=new Date(Date.now()+24*3600*1000);
+    else if(p==='w1')d=new Date(Date.now()+7*24*3600*1000);
+    else if(p==='n22'){d=new Date();d.setHours(22,0,0,0);if(d.getTime()<=Date.now())d=new Date(d.getTime()+24*3600*1000)}
+    $('cdInput').value=toLocalInput(d);
   }
 })();
 </script>

@@ -1010,10 +1010,10 @@
       <h3>سوپرپک تکنیکی کنکور و نهایی</h3>
       <p>همه‌ی آنچه برای ترک‌های تکنیکی کنکور نیاز داری، در یک پکیج کامل و برنامه‌ریزی‌شده:</p>
       <div class="course-grid">
-        <div class="course-field"><span class="cf-ico"><svg><use href="#i-book"/></svg></span><div><b>شامل دروس کنکور انسانی</b><small>علوم و فنون ادبی، فلسفه و منطق، ریاضی، عربی، جامعه‌شناسی، اقتصاد، روانشناسی</small></div></div>
+        <div class="course-field" id="cfInclude"><span class="cf-ico"><svg><use href="#i-book"/></svg></span><div><b>شامل دروس کنکور انسانی</b><small>علوم و فنون ادبی، فلسفه و منطق، ریاضی، عربی، جامعه‌شناسی، اقتصاد، روانشناسی</small></div></div>
         <div class="course-field"><span class="cf-ico"><svg><use href="#i-layers"/></svg></span><div><b>من پایم صفره این دوره بهم کمک میکنه؟</b><small>اموزش‌های دوره کامل از زیر صفر و به ساده‌ترین و خودمونی‌ترین حالت ممکن واستن تدریس شده تا بتونی حتی اگه صفره صفرم که باشی، همه چیزو کامل یاد بگیری و هر سوالی داشتی از پشتیبانی شخصی‌ات بپرسی.</small></div></div>
         <div class="course-field"><span class="cf-ico"><svg><use href="#i-grid"/></svg></span><div><b>برای هر درس، هر سه پایه تدریس شده؟</b><small>بله، واسه هر درس، هر سه پایه به صورت کامل و صفر تا صدی تدریس شده (اونم هر دوره به صورت مجزا).</small></div></div>
-        <div class="course-field"><span class="cf-ico"><svg><use href="#i-shield"/></svg></span><div><b>پشتیبانی و رفع اشکال</b><small>تا روز کنکور کنارت هستیم؛ از پشتیبان‌ها بپرس</small></div></div>
+        <div class="course-field" id="cfSupport"><span class="cf-ico"><svg><use href="#i-shield"/></svg></span><div><b>پشتیبانی و رفع اشکال هم دارم؟</b><small>بله، تا روز کنکور پشتیبانی شخصی به همراه رفع اشکال درسی از طرف شخص استاد واستون قرار داده شده تا هرمطلب یا تستی که متوجه نشدی رو بتونی شخصا از استاد و پشتیبان شخصی ات بپرسی و هیچ سوالی ذهنت رو درگیر نکنه</small></div></div>
       </div>
       <div class="course-off">
         <span class="co-chip">۴۸٪ تخفیف جشنواره</span>
@@ -1102,12 +1102,18 @@
   }
 
   /* ---- festival countdown: flip-clock architecture ported verbatim from the reference ---- */
-  /* deadline: امشب ساعت ۲۲:۰۰ به وقت دستگاه کاربر */
+  /* deadline: ادمین از پنل ست می‌کند (api/settings)؛ تا وقتی ست نشده، پیش‌فرض امشب ۲۲:۰۰ به وقت دستگاه کاربر */
   var DEADLINE = (function(){
     var now = new Date(), dl = new Date(now);
     dl.setHours(22, 0, 0, 0);
     return dl;
   })();
+  fetch('/api/settings').then(function(r){ return r.json() }).then(function(j){
+    var v = j && j.countdownAt;
+    if(!v) return;
+    var d = new Date(v + ':00+03:30');   /* رشته ادمین به وقت تهران (+03:30، بدون ساعت تابستانی) */
+    if(!isNaN(d.getTime())) DEADLINE = d;
+  }).catch(function(){});
   function mk(){
     var c=document.createElement('div');c.className='fcard';
     c.innerHTML='<div class="fhalf ftop"><span>0</span></div><div class="fhalf fbot"><span>0</span></div><div class="fhalf fft"><span>0</span></div><div class="fhalf ffb"><span>0</span></div>';
@@ -1162,6 +1168,74 @@
   var toEn = function(v){ return String(v || '').replace(/[۰-۹]/g, function(d){ return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)) }) };
   var pending = null;
 
+  /* ===== سوپرپک‌های سه رشته: هر کاربر بسته به رشته‌ی ثبت‌نامش پک خودش را می‌بیند ===== */
+  var PACKS = {
+    'انسانی': {
+      title: 'سوپرپک تکنیکی انسانی — کنکور و نهایی',
+      cover: 'assets/superpack-cover-ensani.png',
+      old: '۱۳٬۳۰۰٬۰۰۰', badge: '۴۸٪ تخفیف جشنواره', now: '۶٬۹۰۰٬۰۰۰',
+      includeQ: 'شامل دروس کنکور انسانی',
+      includeA: 'علوم و فنون ادبی، فلسفه و منطق، ریاضی، عربی، جامعه‌شناسی، اقتصاد، روانشناسی',
+      card: '6037-7019-1009-9891', bank: 'بانک ملی ایران', holder: 'علیرضا حاجی هاشمی'
+    },
+    'تجربی': {
+      title: 'سوپرپک تکنیکی تجربی — کنکور و نهایی',
+      cover: 'assets/superpack-cover-tajrobi.png',
+      old: '۱۱٬۴۰۰٬۰۰۰', badge: '۴۸٪ تخفیف جشنواره', now: '۵٬۹۰۰٬۰۰۰',
+      includeQ: 'این سوپرپک شامل چه درسایی هست؟',
+      includeA: 'شامل آموزش کامل دروس تجربی کنکور',
+      card: '6063-7312-4634-2787', bank: 'بانک قرض‌الحسنه مهر ایران', holder: 'بهاره حاجی هاشمی'
+    },
+    'ریاضی': {
+      title: 'سوپرپک تکنیکی ریاضی — کنکور و نهایی',
+      cover: 'assets/superpack-cover-riazi.png',
+      old: '۱۳٬۳۰۰٬۰۰۰', badge: '۴۸٪ تخفیف جشنواره', now: '۶٬۹۰۰٬۰۰۰',
+      includeQ: 'این سوپرپک شامل چه درسایی هست؟',
+      includeA: 'شامل آموزش کامل دروس ریاضی و فیزیک کنکور',
+      card: '6063-7312-4634-2787', bank: 'بانک قرض‌الحسنه مهر ایران', holder: 'بهاره حاجی هاشمی'
+    }
+  };
+  var SUPPORT_Q = 'پشتیبانی و رفع اشکال هم دارم؟';
+  var SUPPORT_A = 'بله، تا روز کنکور پشتیبانی شخصی به همراه رفع اشکال درسی از طرف شخص استاد واستون قرار داده شده تا هرمطلب یا تستی که متوجه نشدی رو بتونی شخصا از استاد و پشتیبان شخصی ات بپرسی و هیچ سوالی ذهنت رو درگیر نکنه';
+  var DEFAULT_FIELD = 'انسانی';
+
+  function packField(){
+    var u = sess();
+    return (u && u.field && PACKS[u.field]) ? u.field : DEFAULT_FIELD;
+  }
+  function applyPack(){
+    var p = PACKS[packField()];
+    if(!p) return;
+    /* desktop card */
+    var dImg = document.querySelector('#spCard .bg-slot'); if(dImg){ dImg.src = p.cover; dImg.alt = p.title; }
+    var dT = document.querySelector('#spCard h3'); if(dT) dT.textContent = p.title;
+    var dOld = document.querySelector('#spCard .price-old'); if(dOld) dOld.innerHTML = p.old + ' <i>تومان</i>';
+    var dBadge = document.querySelector('#spCard .price-badge'); if(dBadge) dBadge.textContent = p.badge;
+    var dNew = document.querySelector('#spCard .price-new'); if(dNew) dNew.textContent = p.now;
+    /* mobile card */
+    var mImg = document.querySelector('#mCourseCard .m-course-img img'); if(mImg){ mImg.src = p.cover; mImg.alt = p.title; }
+    var mT = document.querySelector('#mCourseCard h3'); if(mT) mT.textContent = p.title;
+    var mOld = document.querySelector('#mCourseCard .m-price-old'); if(mOld) mOld.innerHTML = p.old + ' <i>تومان</i>';
+    var mBadge = document.querySelector('#mCourseCard .m-price-badge'); if(mBadge) mBadge.textContent = p.badge.replace(' جشنواره','');
+    var mNew = document.querySelector('#mCourseCard .m-price-new'); if(mNew) mNew.textContent = p.now;
+    /* course modal */
+    var cImg = document.querySelector('#courseModal .course-cover'); if(cImg){ cImg.src = p.cover; cImg.alt = p.title; }
+    var cT = document.querySelector('#courseModal .course-body h3'); if(cT) cT.textContent = p.title;
+    var cfI = document.getElementById('cfInclude');
+    if(cfI){ var b = cfI.querySelector('b'), s = cfI.querySelector('small'); if(b) b.textContent = p.includeQ; if(s) s.textContent = p.includeA; }
+    var cfS = document.getElementById('cfSupport');
+    if(cfS){ var b2 = cfS.querySelector('b'), s2 = cfS.querySelector('small'); if(b2) b2.textContent = SUPPORT_Q; if(s2) s2.textContent = SUPPORT_A; }
+    var coChip = document.querySelector('#courseModal .co-chip'); if(coChip) coChip.textContent = p.badge;
+    var coOld = document.querySelector('#courseModal .co-old'); if(coOld) coOld.textContent = p.old + ' تومان';
+    var coNew = document.querySelector('#courseModal .co-new'); if(coNew) coNew.textContent = p.now + ' تومان';
+    /* pay modal */
+    var pT = document.querySelector('#payModal h3'); if(pT) pT.textContent = 'تکمیل خرید ' + p.title;
+    var pA = document.querySelector('#payModal .pay-amount b'); if(pA) pA.innerHTML = p.now + ' <i>تومان</i>';
+    var pNo = document.getElementById('payCardNo'); if(pNo) pNo.textContent = p.card;
+    var pBank = document.querySelector('#payModal .bc-bank'); if(pBank) pBank.textContent = p.bank;
+    var pH = document.querySelector('#payModal .bc-holder b'); if(pH) pH.textContent = p.holder;
+  }
+
   var overlayOpen = null;
   function updateFab(){
     var f = document.getElementById('chatFab'); if(!f) return;
@@ -1194,6 +1268,7 @@
     var m = document.getElementById('mCourseCard'); if(m) m.classList.toggle('locked', !reg);
   }
   applyGate();
+  applyPack();
   if(!isReg()){ setTimeout(function(){
     if(!isReg() && !document.querySelector('.modal-root.open,.chat-root.open')) openReg(null);
   }, 1200); }
@@ -1259,7 +1334,7 @@
       .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j } }) });
   }
   function finishAuth(u, isNew, pin){
-    setSess({ phone:u.phone, name:u.name, field:u.field, grade:u.grade, pin:pin }); applyGate();
+    setSess({ phone:u.phone, name:u.name, field:u.field, grade:u.grade, pin:pin }); applyGate(); applyPack();
     document.getElementById('regHead').hidden = true;
     document.getElementById('regForm').hidden = true;
     document.getElementById('loginForm').hidden = true;

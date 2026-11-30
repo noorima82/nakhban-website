@@ -35,6 +35,7 @@ function empty() {
 function sanitize(data) {
   if (!Array.isArray(data.registrants)) data.registrants = [];
   if (!data.threads || typeof data.threads !== 'object') data.threads = {};
+  if (!data.settings || typeof data.settings !== 'object') data.settings = {};
   return data;
 }
 
