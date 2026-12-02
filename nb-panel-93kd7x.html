@@ -352,7 +352,6 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
     var el=$(container);
     var html='<button class="fchip'+(fieldFilter===''?' on':'')+'" data-f="">همه <b>'+faNum(counts.all)+'</b></button>';
     FIELDS.forEach(function(f){
-      if(!counts[f])return;
       html+='<button class="fchip'+(fieldFilter===f?' on':'')+'" data-f="'+f+'">'+f+' <b>'+faNum(counts[f])+'</b></button>';
     });
     el.innerHTML=html;
