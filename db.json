@@ -1656,5 +1656,7 @@
       }
     ]
   },
-  "settings": {}
+  "settings": {
+    "countdownAt": "2026-12-02T22:00"
+  }
 }
