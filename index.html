@@ -236,6 +236,22 @@
   .socials a{display:flex;color:#C9D2E2;transition:color .2s,transform .2s}
   .socials a:hover{color:var(--gold-2);transform:translateY(-2px)}
   .socials svg{width:17px;height:17px}
+  /* big contact buttons (2x2) */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(400px,100%);margin:16px auto 0}
+  .contact-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:26px 12px;border-radius:24px;color:#fff;font-weight:900;font-size:15px;text-decoration:none;
+    transition:transform .15s,box-shadow .2s;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .contact-btn:active{transform:scale(.95)}
+  .contact-btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.38)}
+  .contact-btn svg{width:46px;height:46px;fill:currentColor;stroke:none}
+  .contact-btn img{width:48px;height:48px;object-fit:contain}
+  .contact-ig{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 55%,#962fbf 78%,#4f5bd5)}
+  .contact-tg{background:#229ED9}
+  .contact-yt{background:#FF0000}
+  .contact-rb{background:#fff;color:#3a3a3a}
+  .forgot-link{display:block;margin:12px auto 0;background:none;border:0;color:#5B729B;font-family:inherit;
+    font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .forgot-link:active{transform:scale(.97)}
 
   /* ---- price row & discount box (super-pack card) ---- */
   .price-row{position:relative;z-index:1;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
@@ -739,10 +755,10 @@
       <path d="M5 5l14 14M19 5 5 19"/>
     </symbol>
     <symbol id="i-telegram" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-      <path d="M9.04 15.51l-.38 5.32c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.87c.97.53 1.66-.25 1.66-1.01L21.5 2.9 2.9 9.86c-1.16.44-1.14 1.1-.2 1.39l4.42 1.38L18.3 5.7c.48-.32.92-.14.56.18L9.04 15.5z"/>
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
     </symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
     </symbol>
   </defs>
 </svg>
@@ -818,7 +834,7 @@
       <a href="#" aria-label="اینستاگرام"><svg><use href="#i-instagram"/></svg></a>
       <a href="#" aria-label="یوتیوب"><svg><use href="#i-youtube"/></svg></a>
       <a href="#" aria-label="روبیکا"><svg><use href="#i-rubika"/></svg></a>
-      <a href="https://t.me/aryansupp123" aria-label="تلگرام"><svg><use href="#i-telegram"/></svg></a><b class="tg-id" dir="ltr">@aryansupp123</b>
+      <a href="https://t.me/nokhban_supp" aria-label="تلگرام"><svg><use href="#i-telegram"/></svg></a><b class="tg-id" dir="ltr">@nokhban_supp</b>
     </div>
     <a class="btn-outline" id="helpChat" href="#">
       شروع گفتگو
@@ -838,11 +854,11 @@
       <a href="#">تماس با ما</a>
     </nav>
     <span class="contact-tag">ارتباط با ما</span>
-    <div class="socials">
-      <a href="https://t.me/aryansupp123" class="social-tg" aria-label="تلگرام"><svg><use href="#i-telegram"/></svg></a>
-      <a href="#" class="social-yt" aria-label="یوتیوب"><svg><use href="#i-youtube"/></svg></a>
-      <a href="#" class="social-ig" aria-label="اینستاگرام"><svg><use href="#i-instagram"/></svg></a>
-      <a href="#" class="social-rb" aria-label="روبیکا"><svg><use href="#i-rubika"/></svg></a>
+    <div class="contact-grid">
+      <a href="#" class="contact-btn contact-ig" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg>اینستاگرام</a>
+      <a href="https://t.me/nokhban_supp" class="contact-btn contact-tg" aria-label="تلگرام"><svg viewBox="0 0 24 24"><use href="#i-telegram"/></svg>تلگرام</a>
+      <a href="#" class="contact-btn contact-yt" aria-label="یوتیوب"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg>یوتیوب</a>
+      <a href="https://rubika.ir/nokhban_supp" class="contact-btn contact-rb" aria-label="روبیکا"><img src="assets/rubika.png" alt="">روبیکا</a>
     </div>
   </div>
 </footer>
@@ -903,11 +919,11 @@
       <div>
         <h3>هر سوالی داشتی از پشتیبان‌هامون بپرس</h3>
         <p>همین‌جا با تیم پشتیبانی گفتگو کن؛ سریع راهنماییت می‌کنیم.</p>
-        <div class="m-help-socials">
-          <a href="#" aria-label="اینستاگرام"><svg><use href="#i-instagram"/></svg></a>
-          <a href="#" aria-label="یوتیوب"><svg><use href="#i-youtube"/></svg></a>
-          <a href="#" aria-label="روبیکا"><svg><use href="#i-rubika"/></svg></a>
-          <a href="https://t.me/aryansupp123" aria-label="تلگرام"><svg><use href="#i-telegram"/></svg></a><b class="tg-id" dir="ltr">@aryansupp123</b>
+        <div class="contact-grid">
+          <a href="#" class="contact-btn contact-ig" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><use href="#i-instagram"/></svg>اینستاگرام</a>
+          <a href="https://t.me/nokhban_supp" class="contact-btn contact-tg" aria-label="تلگرام"><svg viewBox="0 0 24 24"><use href="#i-telegram"/></svg>تلگرام</a>
+          <a href="#" class="contact-btn contact-yt" aria-label="یوتیوب"><svg viewBox="0 0 24 24"><use href="#i-youtube"/></svg>یوتیوب</a>
+          <a href="https://rubika.ir/nokhban_supp" class="contact-btn contact-rb" aria-label="روبیکا"><img src="assets/rubika.png" alt="">روبیکا</a>
         </div>
       </div>
       <a class="m-btn m-btn-gold" id="mHelpChat" href="#">شروع گفتگو</a>
@@ -924,7 +940,7 @@
     <div class="m-foot-bottom">
       <span>© ۱۴۰۴ - مدرسه کنکور نخبان. تمامی حقوق محفوظ است.</span>
       <div class="m-socials">
-        <a href="https://t.me/aryansupp123" class="social-tg" aria-label="تلگرام"><svg><use href="#i-telegram"/></svg></a>
+        <a href="https://t.me/nokhban_supp" class="social-tg" aria-label="تلگرام"><svg><use href="#i-telegram"/></svg></a>
         <a href="#" class="social-yt" aria-label="یوتیوب"><svg><use href="#i-youtube"/></svg></a>
         <a href="#" class="social-ig" aria-label="اینستاگرام"><svg><use href="#i-instagram"/></svg></a>
         <a href="#" class="social-rb" aria-label="روبیکا"><svg><use href="#i-rubika"/></svg></a>
@@ -992,6 +1008,16 @@
       <input id="lgPin" type="password" dir="ltr" maxlength="30" placeholder="رمز دلخواه">
       <p class="reg-err" id="lgErr"></p>
       <button class="btn-gold reg-submit" type="button">ورود به حساب</button>
+      <button class="forgot-link" id="forgotBtn" type="button">رمزت یادت رفته؟ بازیابی رمز</button>
+    </form>
+    <form id="forgotForm" novalidate hidden>
+      <label>شماره موبایل حساب</label>
+      <input id="fgPhone" type="tel" inputmode="numeric" dir="ltr" maxlength="11" placeholder="09xxxxxxxxx">
+      <label>رمز جدید (۴ تا ۳۰ کاراکتر)</label>
+      <input id="fgPin" type="password" dir="ltr" maxlength="30" placeholder="رمز جدید دلخواه">
+      <p class="reg-err" id="fgErr"></p>
+      <button class="btn-gold" id="fgSubmit" type="button">ثبت رمز جدید و ورود</button>
+      <button class="forgot-link" id="fgBack" type="button">بازگشت به ورود</button>
     </form>
     <div class="reg-done" id="regDone" hidden>
       <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -1057,8 +1083,8 @@
       <li><b>حتماً حتماً حتماً از فیش یا رسید واریز عکس بگیر</b> (اسکرین‌شات یا عکس فیش)</li>
       <li>عکس رسید را <b>همراه با نام و نام خانوادگی و شماره موبایل خودت</b> به تلگرام پشتیبانی بفرست تا دسترسی‌ات فعال شود</li>
     </ol>
-    <a class="btn-gold pay-tg" href="https://t.me/aryansupp123" target="_blank" rel="noopener">
-      ارسال رسید در تلگرام <span class="tg-id" dir="ltr">@aryansupp123</span>
+    <a class="btn-gold pay-tg" href="https://t.me/nokhban_supp" target="_blank" rel="noopener">
+      ارسال رسید در تلگرام <span class="tg-id" dir="ltr">@nokhban_supp</span>
       <svg><use href="#i-telegram"/></svg>
     </a>
     <button class="ask-sup" type="button"><svg><use href="#i-headset"/></svg><span>سؤال از پشتیبانی</span></button>
@@ -1289,8 +1315,10 @@
     document.querySelectorAll('.reg-tab').forEach(function(el){ el.classList.toggle('active', el.getAttribute('data-tab') === t) });
     document.getElementById('regForm').hidden = t !== 'reg';
     document.getElementById('loginForm').hidden = t !== 'login';
+    document.getElementById('forgotForm').hidden = t !== 'forgot';
     document.getElementById('regSteps').hidden = t !== 'reg';
-    document.getElementById('regTitle').textContent = t === 'reg' ? 'ثبت‌نام در نخبان' : 'ورود به حساب';
+    document.querySelector('.reg-tabs').hidden = t === 'forgot';
+    document.getElementById('regTitle').textContent = t === 'reg' ? 'ثبت‌نام در نخبان' : (t === 'forgot' ? 'بازیابی رمز' : 'ورود به حساب');
   }
   document.querySelectorAll('.reg-tab').forEach(function(el){
     el.addEventListener('click', function(){ showTab(el.getAttribute('data-tab')) });
@@ -1367,7 +1395,7 @@
     document.getElementById('regHead').hidden = false;
     document.getElementById('regDone').hidden = true;
     showTab('reg'); showStep(1);
-    ['regErr','regErr1','regErr2','lgErr'].forEach(clr);
+    ['regErr','regErr1','regErr2','lgErr','fgErr'].forEach(clr);
   }
   document.querySelectorAll('.reg-submit').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -1390,6 +1418,20 @@
           .catch(function(){ btnDone(btn); err('regErr2', 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کن') });
       }
     });
+  });
+  /* ---- forgot PIN flow ---- */
+  document.getElementById('forgotBtn').addEventListener('click', function(){ showTab('forgot'); clr('lgErr') });
+  document.getElementById('fgBack').addEventListener('click', function(){ showTab('login'); clr('fgErr') });
+  document.getElementById('fgSubmit').addEventListener('click', function(){
+    var p = toEn(document.getElementById('fgPhone').value).replace(/\D/g, '');
+    var q = document.getElementById('fgPin').value.trim();
+    if(!/^09\d{9}$/.test(p)){ err('fgErr', 'شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود'); return }
+    if(q.length < 4 || q.length > 30){ err('fgErr', 'رمز جدید باید بین ۴ تا ۳۰ کاراکتر باشد'); return }
+    clr('fgErr');
+    var b = btnBusy(document.getElementById('fgSubmit'), 'در حال ثبت...');
+    postJSON(API + '/reset-pin', { phone: p, pin: q })
+      .then(function(o){ btnDone(b); if(o.s === 200){ finishAuth(o.j.user, false, q) } else { err('fgErr', o.j.error || 'خطا') } })
+      .catch(function(){ btnDone(b); err('fgErr', 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کن') });
   });
   document.getElementById('regDoneBtn').addEventListener('click', function(){
     closeOverlay('regModal');
